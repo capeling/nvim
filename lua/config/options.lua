@@ -13,8 +13,7 @@ o.smartcase = true
 
 o.cursorline = true
 
-o.clipboard:append("unnamedplus")
-o.backspace = "indent,eol,start"
+vim.o.clipboard = "unnamedplus"
 
 o.updatetime = 50
 o.scrolloff = 8
