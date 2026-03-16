@@ -190,6 +190,15 @@ vim.lsp.config['clangd'] = {
     },
 }
 
+vim.lsp.config['clangd'] = {
+    cmd = {
+        'gopls',
+    },
+    filetypes = { 'go', 'gomod', 'gowork', 'gotmpl' },
+    root_markers = { 'go.work', 'go.mod', '.git' },
+    capabilities = caps
+}
+
 vim.lsp.config['jsonls'] = {
     cmd = { 'vscode-json-languageserver', '--stdio' },
     filetypes = { 'json', 'jsonc' },
