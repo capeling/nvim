@@ -190,7 +190,7 @@ vim.lsp.config['clangd'] = {
     },
 }
 
-vim.lsp.config['clangd'] = {
+vim.lsp.config['gopls'] = {
     cmd = {
         'gopls',
     },
