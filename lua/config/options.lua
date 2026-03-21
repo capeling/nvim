@@ -13,7 +13,9 @@ o.smartcase = true
 
 o.cursorline = true
 
-vim.o.clipboard = "unnamedplus"
+o.clipboard = "unnamedplus"
 
 o.updatetime = 50
 o.scrolloff = 8
+
+o.signcolumn = "yes"
