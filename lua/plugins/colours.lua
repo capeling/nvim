@@ -6,16 +6,24 @@ end
 
 return {
     {
-        "ellisonleao/gruvbox.nvim",
-        opts = {
-            contrast = "hard",
-        },
+        "blazkowolf/gruber-darker.nvim",
         config = function()
-            vim.cmd.colorscheme "gruvbox"
+            vim.cmd.colorscheme "gruber-darker"
             vim.cmd('hi Directory guibg=NONE')
             vim.cmd('hi SignColumn guibg=NONE')
         end
     },
+    -- {
+    --     "ellisonleao/gruvbox.nvim",
+    --     opts = {
+    --         contrast = "hard",
+    --     },
+    --     config = function()
+    --         vim.cmd.colorscheme "gruvbox"
+    --         vim.cmd('hi Directory guibg=NONE')
+    --         vim.cmd('hi SignColumn guibg=NONE')
+    --     end
+    -- },
     -- {
     --     "folke/tokyonight.nvim",
     --     config = function()
