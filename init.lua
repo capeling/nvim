@@ -21,7 +21,6 @@ o.scrolloff = 8
 o.signcolumn = "yes"
 
 vim.g.mapleader = " "
-vim.keymap.set("n", "<leader>cd", vim.cmd.Ex)
 
 local build_blink = function(ev)
     vim.system({ 'cargo', 'build', '--release' }, { cwd = ev.data.path }):wait()
@@ -81,6 +80,9 @@ vim.pack.add {
 
     -- wakatime
     'https://github.com/wakatime/vim-wakatime',
+
+    -- oil.nvim
+    'https://github.com/stevearc/oil.nvim',
 }
 
 require('config/lsp')
@@ -169,6 +171,11 @@ treesitter.setup()
 treesitter.install({
     'rust', 'c', 'cpp', 'python', 'lua'
 })
+
+-- oil.nvim
+require('oil').setup()
+
+vim.keymap.set("n", "<leader>cd", vim.cmd.Oil)
 
 -- https://www.reddit.com/r/neovim/comments/1sezoxf/nvimtreesitter_auto_install_parsers/
 vim.api.nvim_create_autocmd('FileType', {

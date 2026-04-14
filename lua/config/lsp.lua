@@ -185,10 +185,7 @@ vim.lsp.config['clangd'] = {
     },
     filetypes = { 'c', 'cpp', 'objc', 'objcpp' },
     root_markers = { 'compile_commands.json', '.clangd', 'configure.ac', 'Makefile', 'makefile', '.git' },
-    capabilities = caps,
-    init_options = {
-        fallbackFlags = { '-std=c23' }, -- Default to C23
-    },
+    capabilities = caps
 }
 
 vim.lsp.config['pylsp'] = {
