@@ -191,6 +191,12 @@ vim.lsp.config['clangd'] = {
     },
 }
 
+vim.lsp.config['pylsp'] = {
+    cmd = { 'pylsp' },
+    filetypes = { 'python' },
+    capabilities = caps
+}
+
 vim.lsp.config['gopls'] = {
     cmd = {
         'gopls',
