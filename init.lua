@@ -83,6 +83,9 @@ vim.pack.add {
 
     -- oil.nvim
     'https://github.com/stevearc/oil.nvim',
+
+    -- which-key.nvim
+    'https://github.com/folke/which-key.nvim',
 }
 
 require('config/lsp')
@@ -91,11 +94,7 @@ require('config/lsp')
 vim.cmd.colorscheme 'catppuccin'
 
 -- mini.pairs
-require('mini.pairs').setup({
-    mappings = {
-        ['<'] = { action = 'closeopen', pair = '<>', neigh_pattern = '^[^\\]', register = { cr = false } },
-    }
-})
+require('mini.pairs').setup({})
 
 -- blink.cmp
 local blink = require('blink.cmp')
@@ -194,3 +193,5 @@ vim.api.nvim_create_autocmd('FileType', {
         end
     end,
 })
+
+require('which-key').setup({})
