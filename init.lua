@@ -33,13 +33,22 @@ end
 -- PackChanged
 vim.api.nvim_create_autocmd('PackChanged', {
     callback = function(ev)
-        local name, kind = ev.data.spec.name, ev.data.kind
+        local name = ev.data.spec.name
+        local kind = ev.data.kind
+
+        if kind ~= 'install' and kind ~= 'update' then
+            return
+        end
+
         if name == 'blink.cmp' then
             build_blink(ev)
         elseif name == 'telescope-fzf-native.nvim' then
             build_telescope_fzf(ev)
         elseif name == 'nvim-treesitter' and kind == 'update' then
-            vim.cmd('TSUpdate'):wait()
+            if not ev.data.active then
+                vim.cmd.packadd('nvim-treesitter')
+            end
+            vim.cmd('TSUpdate')
         end
     end
 })
@@ -52,9 +61,17 @@ vim.pack.add {
 
     -- Colorschemes
     'https://github.com/catppuccin/nvim',
+    'https://github.com/ellisonleao/gruvbox.nvim',
+    'https://github.com/folke/tokyonight.nvim',
+
+    -- mini.icons
+    'https://github.com/nvim-mini/mini.icons',
 
     -- mini.pairs
     'https://github.com/nvim-mini/mini.pairs',
+
+    -- mini.align
+    'https://github.com/nvim-mini/mini.align',
 
     -- blink.cmp
     { src = 'https://github.com/Saghen/blink.cmp',     version = vim.version.range('*') },
@@ -78,20 +95,26 @@ vim.pack.add {
     -- nvim-treesitter
     'https://github.com/nvim-treesitter/nvim-treesitter',
 
-    -- wakatime
-    'https://github.com/wakatime/vim-wakatime',
-
     -- oil.nvim
-    'https://github.com/stevearc/oil.nvim',
-
+    -- 'https://github.com/stevearc/oil.nvim',
+    
+    -- mini.files
+    'https://github.com/nvim-mini/mini.files',
+    
     -- which-key.nvim
     'https://github.com/folke/which-key.nvim',
+
+
 }
 
 require('config/lsp')
 
 -- Colourscheme
-vim.cmd.colorscheme 'catppuccin'
+require('gruvbox').setup()
+vim.cmd.colorscheme 'tokyonight-night'
+
+-- mini.icons
+require('mini.icons').setup({})
 
 -- mini.pairs
 require('mini.pairs').setup({})
@@ -139,7 +162,7 @@ local function toggle_telescope(harpoon_files)
         table.insert(file_paths, item.value)
     end
     local opts = themes.get_ivy({
-        promt_title = "Working List"
+        prompt_title = "Working List"
     })
 
     require("telescope.pickers").new(opts, {
@@ -172,9 +195,19 @@ treesitter.install({
 })
 
 -- oil.nvim
-require('oil').setup()
+require('mini.files').setup({
+    mappings = {
+        go_in = 'L',
+        go_in_plus = 'l',
+    },
+})
 
-vim.keymap.set("n", "<leader>cd", vim.cmd.Oil)
+vim.keymap.set("n", "<leader>cd", function()
+    require('mini.files').open()
+end)
+
+-- mini.align
+require('mini.align').setup({})
 
 -- https://www.reddit.com/r/neovim/comments/1sezoxf/nvimtreesitter_auto_install_parsers/
 vim.api.nvim_create_autocmd('FileType', {
@@ -189,7 +222,8 @@ vim.api.nvim_create_autocmd('FileType', {
                 treesitter.install(lang):wait()
             end
             vim.treesitter.start()
-            treesitter.indentexpr()
+            vim.bo.indentexpr =
+                "v:lua.require'nvim-treesitter'.indentexpr()"
         end
     end,
 })
